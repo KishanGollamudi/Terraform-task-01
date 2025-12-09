@@ -1,5 +1,5 @@
-# **AWS VPC with Variable-Size Subnets**
-
+# AWS VPC with Variable-Size Subnets
+## Project: asymmetric-vpc-build
 ### **Project: asymmetric-vpc-build**
 
 ---
@@ -28,6 +28,8 @@ The design includes:
 * **CIDR Block:** `10.0.0.0/16`
 * **DNS Hostnames:** Enabled
 * **DNS Resolution:** Enabled
+
+<img width="1920" height="1080" alt="1" src="https://github.com/user-attachments/assets/b770dec8-e4db-4df7-9e99-af2ae88531a2" />
 
 ### **Tags (applied to all resources)**
 
@@ -81,6 +83,8 @@ Tier = "public"  /  "private"
 * Attached to the VPC
 * Public route tables send default route to IGW
 
+<img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/001a1720-30c2-4018-9777-65e50249c530" />
+
 ---
 
 # 🔄 **4. NAT Gateway Design**
@@ -103,6 +107,11 @@ A **single NAT Gateway** is deployed in the **largest public subnet (Public Subn
   ```
   0.0.0.0/0 → NAT Gateway
   ```
+<img width="1920" height="1080" alt="12" src="https://github.com/user-attachments/assets/3c1654d3-5b11-45e2-87d3-cfe9094ab1b6" />
+
+<img width="1920" height="1080" alt="13" src="https://github.com/user-attachments/assets/4bc622d2-9d65-4e41-b709-a84f5d5fc9be" />
+
+<img width="1920" height="1080" alt="14" src="https://github.com/user-attachments/assets/4e98f373-d3b6-4b90-8790-92cf7e967e69" />
 
 ### Trade-offs
 
@@ -115,7 +124,7 @@ A **single NAT Gateway** is deployed in the **largest public subnet (Public Subn
 
 ## **Public Route Tables**
 
-* One route table **per public subnet**
+* One route table **public subnet**
 * Routes:
 
   ```
@@ -123,17 +132,21 @@ A **single NAT Gateway** is deployed in the **largest public subnet (Public Subn
   ```
 * Each route table is associated **only with its respective public subnet**
 
+<img width="1920" height="1080" alt="9" src="https://github.com/user-attachments/assets/587d6c68-8f99-440e-b587-6f82e00c8aa3" />
+
 ---
 
 ## **Private Route Tables**
 
-* One route table **per private subnet**
+* One route table **private subnet**
 * Default route:
 
   ```
   0.0.0.0/0 → NAT Gateway
   ```
 * No shared route tables → each subnet remains isolated
+<img width="1920" height="1080" alt="10" src="https://github.com/user-attachments/assets/6016954d-1df9-4cbd-ac5a-ecebd59a5b1e" />
+
 
 ---
 
@@ -147,6 +160,13 @@ A **single NAT Gateway** is deployed in the **largest public subnet (Public Subn
 | Private A | Private RT       | NAT GW               |
 | Private B | Private RT       | NAT GW               |
 | Private C | Private RT       | NAT GW               |
+
+<img width="1920" height="1080" alt="3" src="https://github.com/user-attachments/assets/1efeb8a8-364a-4e22-b649-c66fb9705b40" />
+<img width="1920" height="1080" alt="4" src="https://github.com/user-attachments/assets/36f96efb-ba9e-4949-9b1f-e4a69fb8a0e7" />
+<img width="1920" height="1080" alt="5" src="https://github.com/user-attachments/assets/530b8af5-6458-4912-b926-6898b7864619" />
+<img width="1920" height="1080" alt="6" src="https://github.com/user-attachments/assets/f81a4652-01d2-433d-afee-d65397dff928" />
+<img width="1920" height="1080" alt="7" src="https://github.com/user-attachments/assets/df56d9a2-ed57-4945-a3ea-86c4d727c7ad" />
+
 
 ---
 
@@ -198,39 +218,7 @@ This ensures:
     -------------------------------------------------------------------
 ```
 
----
-
-# 🚀 **9. Deployment Instructions**
-
-### 1️⃣ Initialize Terraform
-
-```sh
-terraform init
-```
-
-### 2️⃣ Validate configuration
-
-```sh
-terraform validate
-```
-
-### 3️⃣ Preview changes
-
-```sh
-terraform plan
-```
-
-### 4️⃣ Apply infrastructure
-
-```sh
-terraform apply -auto-approve
-```
-
-### 5️⃣ Destroy (optional)
-
-```sh
-terraform destroy
-```
+<img width="1523" height="437" alt="15" src="https://github.com/user-attachments/assets/1a2c63b7-c7f0-4c03-a761-6ab1a2938b4b" />
 
 ---
 
